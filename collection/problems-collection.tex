@@ -128,7 +128,7 @@
 
 \begin{abstract}
   
-This note contains problems on numerical semigroups that are pottentialy adequate for undergraduate or young graduate students
+ This note contains problems on numerical semigroups that are potentially adequate for undergraduate or young graduate students
   
 \end{abstract}
 
@@ -154,8 +154,83 @@ O conjunto dos \emph{elementos esquerdos} de~\(S\) consiste dos elementos de~\(S
 
 %%%%%%%%%%%% the numerical semigroups graph %%%%%%%%%%
 \section{The graph of numerical semigroups and generating trees}\label{sec:NSgraph}
+%% This is the proposed project for the Fundação Calouste Gulbenkian's program New Talents
+%%%%%%%%%%% Contar semigrupos numéricos %%%%%%%%%%
+\subsection{Contar semigrupos numéricos}\label{sec:contar}
+Denotamos por \(\mathbb{S}\) o conjunto de todos os semigrupos numéricos.
+Aos invariantes combinatórios ``género'', ``número de Frobenius'' e ``primitivo máximo'', estão associadas partições de \(\mathbb{S}\).
+Por exemplo, sendo \(\mathcal{G}_n\) %=\left\{S\in \mathbb{S}\suchthat \genusoper(S)=n\right\}\)
+o conjunto dos semigrupos numéricos de género \(n\), com \(n\) um inteiro não negativo, tem-se que \(\left\{\mathcal{G}_n\suchthat n\in \mathbb{N}\right\}\) é uma partição de \(\mathbb{S}\). Denotando por \(n_g\) a cardinalidade de \(\mathcal{G}_g\), %(isto é, fazendo \(\left(n_g=\left|\mathcal{G}_g\right|\right)\)), 
+associamos a \(\mathbb{S}\) a sucessão numérica \(\left(n_g\right)_{g\in\mathbb{N}}\). Algo inteiramente análogo pode ser feito quando se consideram os invariantes ``número de Frobenius'' ou ``primitivo máximo''.  
 
 
+Designamos genericamente o estudo destas sucessões numéricas por \emph{contagem de semigrupos numéricos}, respetivamente por \emph{género}, por \emph{número de Frobenius} e por \emph{primitivo máximo}.
+A contagem por \emph{número de Frobenius} aparece numa questão de um artigo de Herbert Wilf~\cite{Wilf1978AMM-circle}. Uma outra questão do mesmo artigo, conhecida por ``conjetura de Wilf'', é hoje ainda um problema completamente em aberto apesar dos inúmeros artigos a que já deu origem (ver~\cite{Delgado2020-survey}).  
+A contagem por \emph{primitivo máximo} foi introduzida por Neeraj Kumar~\cite{Kumar2025phd-Numerical} na sua tese de doutoramento, recentemente realizada no CMUP.
+
+A contagem por \emph{género} tornou-se muito popular depois de diversas conjeturas propostas por Maria Brás-Amorós~\cite{Bras-Amoros2008SF-Fibonacci}, algumas das quais são ainda problemas em aberto.
+Aquela com maior capacidade de atrair a atenção diz que a sucessão \(\left(n_g\right)\) tem (assintoticamente) um comportamento semelhante à sucessão de Fibonacci: \(\lim_{g\to \infty} \frac{n_{g-1}+n_{g-2}}{n_g} = 1\).
+Esta conjetura foi resolvida por Zhai~\cite{Zhai2013SF-Fibonacci}, enquanto estudante. 
+%Outras conjeturas não tiveram a mesma sorte, o que me leva a pensar que os métodos usados não têm sido os mais adequados.
+
+
+
+%%%%%%%%%%%% the numerical semigroups graph %%%%%%%%%%
+\subsection{Grafo dos semigrupos numéricos e árvores geradoras}\label{sec:NSgraph}
+
+Podemos construir um grafo de (todos os) semigrupos numéricos como segue: \(\mathbb{S}\) é o conjunto dos vértices; dois vértices estão ligados por uma aresta se um deles puder ser obtido do outro por remoção de um gerador minimal.
+
+Uma árvore geradora de um grafo é um subgrafo conexo, sem ciclos, que tem todos os vértices do grafo.
+
+O subgrafo do grafo dos semigrupos numéricos que se obtém considerando apenas as arestas que ligam semigrupos numéricos em que um se obtém do outro juntando-lhe o número de Frobenius (ou, o que é o mesmo, um se obtém do outro por remoção de um primitivo direito) é uma árvore. É a (única) que aparece na literatura e costuma ser designada por árvore dos semigrupos numéricos. Vou designá-la por árvore clássica. Zhai obteve o resultado já referido recorrendo a uma análise muito detalhada da árvore clássica; vários investigadores têm usado a árvore clássica para obter os primeiros elementos da sucessão \(\left(n_g\right)\). O maior já obtido é \(n_{77} = \num{47008818196495180}\) (ver~\cite{oeis_ns_counting_genus}).
+
+Um olhar sobre os primeiros elementos da sucessão \(\left(n_g\right)\)\footnote{a lista dos números conhecidos está disponível em \url{https://oeis.org/A007323/b007323.txt}} e o facto desta ter um comportamento assintótico semelhante ao da sucessão de Fibonacci levam a  pensar tratar-se de uma sucessão crescente, como Brás-Amorós conjeturou. No entanto, este é ainda um problema em aberto.
+%https://oeis.org/A007323/b007323.txt
+
+%%%%%%%%%%%%% Challenge %%%%%%%%%%%
+\subsection{Desafio}\label{sec:desafio}
+
+
+O desafio do projeto proposto consiste em tentar considerar árvores geradoras que não a clássica, tendo em vista o estudo de assuntos relacionados com conjeturas para as quais a árvore clássica parece desadequada. O problema de provar que a sucessão \(\left(n_g\right)\) é crescente pode bem ser um deles.
+
+%%%%%%%%%%%%% software %%%%%%%%%%%
+\subsection{Software}\label{sec:software}
+Gostaria de referir a existência de \emph{software} destinado a fazer cálculos com semigrupos numéricos. Trata-se do pacote \texttt{numerigalsgps}~\cite{NumericalSgps1.4.0}, escrito na linguagem GAP~\cite{GAP4.15.1} e distribuído com o sistema computacional com o mesmo nome. Ele permitirá testar muitos exemplos que ajudarão a ver se se está a ir na direção certa ou mesmo a encontrar novas pistas.
+Observo ainda que, dependendo do interesse bo bolseiro, algoritmos desenvolvidos no decurso da investigação poderão ser implementados em GAP e adicionados ao pacote referido, o qual aceita contribuições.
+
+%%%%%%%%%%%%% Streched numerical semigroups %%%%%%%%%%
+\section{Streched numerical semigroups}
+The definition is taken from~\cite{EtoMatsuokaNumataWatanabe2025CiA-upper}.
+
+Let us recall the definition of stretched local rings defined by J. Sally [6].
+\begin{definition}\label{def:strached_local_ring}
+Let \((A, \mathfrak{m})\) be an Artinian local ring with embedding dimension \(e(A)\) and multiplicity
+\(m(A)\). Then we say that A is \emph{stretched} if \(\mathfrak{m}^{m(A)−e(A)} \ne 0\), or, equivalently, if \(dim_{A/\mathfrak{m}} \mathfrak{m}^2 /\mathfrak{m}^3 \le 1\). If \(m(A) \le e(A) + 2\), then \(A\) is automatically stretched. In this case, we say that \(A\) is \emph{trivially stretched}.
+For a Cohen-Macaulay local ring \((A, \mathfrak{m})\), we say that \(A\) is stretched if there exists a parameter ideal \(Q\) for \(A\) such that \(Q\) is a minimal reduction of \(m\) and \(A/Q\) is an Artinian stretched local ring.  
+\end{definition}
+
+
+We define the notion of stretched numerical semigroups. 
+Let \(H = \langle n1 < n2 < \cdots < ne \rangle\) be a numerical semigroup and \(k\) a field. The local ring \(k[[H]] = k[[t^h | h \in H]] = k[[t^{n_1} , t^{n_2} , \ldots , t^{n_e} ]] \subseteq k[[t]]\) is called the numerical semigroup ring of \(H\), where \(k[[t]]\) denotes the formal power series ring over \(k\).
+Notice that \(k[[H]]\) is a one-dimensional local domain with the maximal ideal \(m = (t^{n_1} , t^{n_2} , \ldots , t^{n_e} )\), hence \(k[[H]]\) is a Cohen-Macaulay local ring. Let \(f \in\mathfrak{m}\) and write \(f = ct^{\delta} + \)(higher terms) for some \(0 \ne c \in k\) and \(\delta\in H\). Then the multiplicity of \(k[[H]]/fk[[H]]\) is \(\delta\) and hence the parameter ideal
+\(fk[[H]]\) is a minimal reduction of \(\mathfrak{m}\) if and only if \(\delta = n_1\). Namely, \(k[[H]]\) is stretched in the sense of Definition~\ref{def:strached_local_ring} if and only if there exists \(f = t^{n_1} + \)(higher terms) \(\in \mathfrak{m}\) such that \(k[[H]]/fk[[H]]\) is an
+Artinian stretched ring.
+Now, we define stretched numerical semigroups as follows, removing the assumption on the form
+of \(f\).
+
+Definition 1.4. 
+\begin{definition}
+We say that a numerical semigroup H is \emph{stretched} if there exists \(f \in \mathfrak{m} \ \mathfrak{m}^2\) such that \(k[[H]]/fk[[H]]\) is an Artinian stretched local ring. We also say that \(H\) is \emph{trivially stretched}, if \(k[[H]]/fk[[H]]\) is trivially stretched for some \(f \in \mathfrak{m} \ \mathfrak{m}^2\).    
+\end{definition}
+
+% Remark 1.5. Let f = t δ + (higher terms) (0 = δ ∈ H). If k[[H]]/fk[[H]] is trivially stretched, then
+% n1 ≤ δ ≤ (e − 1) + 2, because the multiplicity of k[[H]]/fk[[H]] is δ. Conversely, if n1 ≤ e + 1, then
+% k[[H]]/fk[[H]] is trivially stretched for any f = t n1 + (higher terms).
+
+% Example 1.6. H = 6, 7, 10, 11 is stretched, since A = k[[H]]/t 6 k[[H]] is stretched. For, we have
+% m(A) = 6, e(A) = 3 and 0 = (t 7 )3 ∈ m3 where (t 7 )3 is the image in A of (t 7 )3 .
+% Similarly, H = 6, 7, 11, 15 is stretched. In this case, k[[H]]/t 6 k[[H]] is not stretched, however
+% k[[H]]/(t 7 − t 6 )k[[H]] is stretched.
 
 %%%%%%%%%%%%% Wilf's conjecture %%%%%%%%%%%
 \section{Conjetura de Wilf}\label{sec:Wilf}
